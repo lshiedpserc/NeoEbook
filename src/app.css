@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface antialiased min-h-screen;
+    background-color: #0a0a0a;
+  }
+}
+
+@layer components {
+  /* Glass Card Utility */
+  .glass-card {
+    background: rgba(42, 42, 42, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  /* Glass Panel (Alternative for Reader/Knowledge base) */
+  .glass-panel {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  /* Neon Glow Button */
+  .btn-neon {
+    background-color: rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+  .btn-neon:hover {
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    background-color: rgba(56, 189, 248, 0.3);
+  }
+
+  /* Dropzone Liquid Glass */
+  .dropzone-glass {
+    background: rgba(42, 42, 42, 0.3);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 2px dashed rgba(56, 189, 248, 0.4);
+    transition: all 0.3s ease;
+  }
+  .dropzone-glass:hover, .dropzone-glass.dragover {
+    background: rgba(56, 189, 248, 0.1);
+    border-color: rgba(56, 189, 248, 0.8);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.2) inset;
+  }
+}
+
+@layer utilities {
+  /* Heatmap Utilities */
+  .heatmap-cell {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+  }
+  .heatmap-cell[data-level="1"] { background-color: rgba(78, 222, 163, 0.3); }
+  .heatmap-cell[data-level="2"] { background-color: rgba(78, 222, 163, 0.6); }
+  .heatmap-cell[data-level="3"] { background-color: rgba(78, 222, 163, 0.9); box-shadow: 0 0 8px rgba(78, 222, 163, 0.5); }
+  .heatmap-cell[data-level="4"] { background-color: #4edea3; box-shadow: 0 0 12px rgba(78, 222, 163, 0.8); }
+
+  /* Hide scrollbar for heatmap container */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Glowing text selection */
+  ::selection {
+    background: rgba(56, 189, 248, 0.3);
+    color: #ffffff;
+  }
+}
